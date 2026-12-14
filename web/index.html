@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上海 · 可以走进去的 3D 城市</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05060a; overflow: hidden; font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; color: #eef1f6; }
+  canvas { display: block; }
+  #hud { position: fixed; left: 16px; top: 16px; padding: 12px 14px; background: rgba(8, 10, 16, .62); border: 1px solid rgba(255, 255, 255, .12); border-radius: 10px; backdrop-filter: blur(8px); font-size: 13px; line-height: 1.7; min-width: 190px; user-select: none; }
+  #hud h1 { font-size: 15px; margin: 0 0 4px; font-weight: 600; letter-spacing: .02em; }
+  #hud .row { display: flex; justify-content: space-between; gap: 18px; font-variant-numeric: tabular-nums; }
+  #hud .row span:first-child { color: #9aa3b2; }
+  #help { position: fixed; left: 16px; bottom: 16px; padding: 10px 14px; background: rgba(8, 10, 16, .62); border: 1px solid rgba(255, 255, 255, .12); border-radius: 10px; font-size: 12px; line-height: 1.8; color: #c6cedb; user-select: none; }
+  #help b { color: #fff; font-weight: 600; padding: 1px 6px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 4px; margin-right: 4px; font-size: 11px; }
+  #bar { position: fixed; right: 16px; top: 16px; display: flex; gap: 8px; }
+  #bar button { font: inherit; font-size: 13px; color: #eef1f6; background: rgba(8, 10, 16, .62); border: 1px solid rgba(255, 255, 255, .18); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+  #bar button:hover { background: rgba(40, 46, 60, .8); }
+  #bar button.on { background: #e8eefc; color: #0b0e16; border-color: #e8eefc; }
+  #credit { position: fixed; right: 16px; bottom: 12px; font-size: 11px; color: rgba(255, 255, 255, .55); text-align: right; user-select: none; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: #05060a; font-size: 14px; color: #c6cedb; }
+  #loading .track { width: 260px; height: 3px; background: rgba(255, 255, 255, .12); border-radius: 2px; overflow: hidden; }
+  #loading .fill { height: 100%; width: 0; background: #e8eefc; transition: width .2s; }
+  .hidden { display: none !important; }
+  @media (max-width: 1100px) { #credit { bottom: auto; top: 62px; max-width: 46vw; } }
+  #cross { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: rgba(255, 255, 255, .7); }
+#credit { color:#fff; background:rgba(6,12,20,.73); padding:5px 9px; border-radius:5px; font-size:11px; }
+@media(max-width:700px){#help{display:none}#hud{min-width:110px;font-size:11px;padding:7px;left:7px;top:7px}#hud h1{font-size:12px}#bar{top:7px;right:7px;flex-direction:column;gap:4px}#bar button{font-size:11px;padding:6px}#credit{top:auto;bottom:7px;max-width:90vw}}
+</style>
+</head>
+<body>
+<div id="loading"><div id="loadtext">正在加载上海…</div><div class="track"><div class="fill" id="loadfill"></div></div></div>
+<div id="hud" class="ui">
+  <h1>上海 · 3D 城市</h1>
+  <div class="row"><span>模式</span><span id="h-mode">飞行</span></div>
+  <div class="row"><span>帧率</span><span id="h-fps">–</span></div>
+  <div class="row"><span>正在画的面</span><span id="h-tris">–</span></div>
+  <div class="row"><span>分辨率</span><span id="h-res">–</span></div>
+  <div class="row"><span>高度</span><span id="h-alt">–</span></div>
+</div>
+<div id="bar" class="ui">
+  <button id="b-night">夜景</button>
+  <button id="b-walk">下去走走</button>
+  <button id="b-orbit">自动环绕</button>
+</div>
+<div id="help" class="ui">
+  <div><b>拖动</b>转头 <b>W A S D</b>移动 <b>Q E</b>下降 / 上升 <b>Shift</b>加速 <b>滚轮</b>调速度</div>
+  <div><b>N</b>昼夜 <b>F</b>飞行 / 步行 <b>O</b>自动环绕 <b>1–5</b>机位 <b>G</b>三段拉近 <b>L</b>远近着色 <b>R</b>降分辨率 <b>H</b>隐藏界面</div>
+</div>
+<div id="credit">__CREDIT__</div>
+<div id="cross" class="hidden"></div>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<script type="module">
+import("./app.js").catch(error=>{
+ document.getElementById("loadtext").textContent="城市未加载。请先运行 web 和 check，确认浏览器支持 WebGL。"+error.message;
+ console.error(error);
+});
+</script>
+</body>
+</html>
